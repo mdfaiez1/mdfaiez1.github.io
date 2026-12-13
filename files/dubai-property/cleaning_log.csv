@@ -1,0 +1,9 @@
+step,rows_after,detail
+Loaded 6 batch files,149176,"34392, 27271, 24171, 25938, 23290, 14114"
+Checked batch date ranges join without overlap,149176,0 overlaps
+Removed repeated transaction numbers,149150,-26
+"Dropped empty columns (usage, buyer/seller counts, master project)",149150,
+"Standardised area, rooms, off-plan and property segment labels",149150,
+"Flagged for price stats: Value under AED 100k (likely a share or fee, not a full unit)",149150,573 rows
+"Flagged for price stats: Price per sqm outside AED 2,500-100,000",149150,135 rows
+Rows usable for price statistics (apartments and villas),126790,

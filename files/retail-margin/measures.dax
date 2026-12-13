@@ -1,0 +1,90 @@
+// =====================================================================
+// Stride & Co. Retail Performance & Margin Leak Audit  |  Power BI measures (DAX)
+// Author: Mohammad Faiez
+// Create a table called _Measures (Home > Enter data > OK) and add these measures to it.
+// Model: FactSales[Date] -> DimDate[Date], FactInventory[SnapshotDate] -> DimDate[Date],
+//        StoreKey -> DimStore, ProductKey -> DimProduct (all single direction, many-to-one).
+// =====================================================================
+
+// ---------- Core sales ----------
+Units Sold = SUM ( FactSales[Quantity] )
+
+Gross Sales = SUM ( FactSales[GrossSalesAED] )
+
+Discounts = SUM ( FactSales[DiscountAED] )
+
+Net Sales = SUM ( FactSales[NetSalesAED] )
+
+Returns Value =
+SUMX (
+    FactSales,
+    DIVIDE ( FactSales[ReturnedQty], FactSales[Quantity] ) * FactSales[NetSalesAED]
+)
+
+Net Sales After Returns = [Net Sales] - [Returns Value]
+
+COGS After Returns =
+SUMX (
+    FactSales,
+    FactSales[COGSAED] * ( 1 - DIVIDE ( FactSales[ReturnedQty], FactSales[Quantity] ) )
+)
+
+Gross Profit = [Net Sales After Returns] - [COGS After Returns]
+
+Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales After Returns] )
+
+// ---------- Time intelligence (mark DimDate as a date table first) ----------
+Net Sales LY =
+CALCULATE ( [Net Sales After Returns], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Net Sales YoY % =
+DIVIDE ( [Net Sales After Returns] - [Net Sales LY], [Net Sales LY] )
+
+Net Sales YTD = TOTALYTD ( [Net Sales After Returns], DimDate[Date] )
+
+// ---------- Margin leak ----------
+Discount % = DIVIDE ( [Discounts], [Gross Sales] )
+
+Return Rate % = DIVIDE ( SUM ( FactSales[ReturnedQty] ), [Units Sold] )
+
+Gross Margin % (Sale Periods) =
+CALCULATE ( [Gross Margin %], DimDate[IsSalePeriod] = "Yes" )
+
+Gross Margin % (Normal Days) =
+CALCULATE ( [Gross Margin %], DimDate[IsSalePeriod] = "No" )
+
+Margin Gap (pts) = ( [Gross Margin % (Normal Days)] - [Gross Margin % (Sale Periods)] ) * 100
+
+Return Flag =
+IF ( [Units Sold] >= 200 && [Return Rate %] > 0.15, "Investigate", "OK" )
+
+// ---------- Inventory health ----------
+Units On Hand =
+CALCULATE (
+    SUM ( FactInventory[UnitsOnHand] ),
+    LASTNONBLANK ( DimDate[Date], CALCULATE ( SUM ( FactInventory[UnitsOnHand] ) ) )
+)
+
+Stock Value at Cost =
+CALCULATE (
+    SUMX ( FactInventory, FactInventory[UnitsOnHand] * RELATED ( DimProduct[UnitCostAED] ) ),
+    LASTNONBLANK ( DimDate[Date], CALCULATE ( SUM ( FactInventory[UnitsOnHand] ) ) )
+)
+
+Avg Daily Units (Last 91 Days) =
+VAR LastDay = CALCULATE ( MAX ( FactSales[Date] ), ALL ( DimDate ) )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Units Sold], DATESINPERIOD ( DimDate[Date], LastDay, -91, DAY ) ),
+        91
+    )
+
+Days of Cover = DIVIDE ( [Units On Hand], [Avg Daily Units (Last 91 Days)] )
+
+Stock Status =
+SWITCH (
+    TRUE (),
+    [Days of Cover] < 45, "Low - reorder",
+    [Days of Cover] > 180, "Overstock",
+    "Healthy"
+)

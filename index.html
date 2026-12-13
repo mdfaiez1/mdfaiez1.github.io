@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Faiez – Data Analyst Portfolio</title>
+
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="description" content="Portfolio of Mohammad Faiez, a data and business analyst in Dubai: five case studies using SQL, Python, Advanced Excel and Power BI, each with the business question, data, method, charts and recommendations, plus four MSc projects in R, Excel and project management, and certifications.">
+<meta property="og:title" content="Mohammad Faiez – Data Analyst Portfolio"><meta property="og:description" content="Portfolio of Mohammad Faiez, a data and business analyst in Dubai: five case studies using SQL, Python, Advanced Excel and Power BI, each with the business question, data, method, charts and recommendations, plus four MSc projects in R, Excel and project management, and certifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><nav class="top"><div class="wrap"><a class="me" href="index.html">Mohammad Faiez</a><a href="index.html#work">Case studies</a><a href="index.html#about">About</a><a href="index.html#uni">MSc projects</a><a href="certifications.html">Certifications</a><a href="index.html#experience">Experience</a><a href="files/Mohammad_Faiez_CV.pdf">CV</a><button id="theme" class="tbtn" type="button" aria-label="Switch colour theme">Dark mode</button></div></nav><style>
+.hero{padding-block:clamp(36px,5vw,76px) clamp(30px,4vw,56px)}
+.idrow{display:flex;align-items:center;gap:clamp(16px,3vw,30px)}
+.pimg{width:clamp(90px,12vw,156px);aspect-ratio:3/4;height:auto;border-radius:18px;object-fit:cover;object-position:50% 0;flex:none;border:1px solid var(--hair);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.idtxt{min-width:0}
+.open{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:clamp(16px,2.4vw,24px);line-height:1.35}
+.open i{width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.18);flex:none}
+.hero h1{font-size:clamp(28px,5.4vw,64px);letter-spacing:-.025em;margin:0;line-height:1.02}
+.role{font-size:clamp(17px,2vw,23px);color:var(--mute);font-weight:600;margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.role .loc{display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:.8em}
+.role svg{width:1em;height:1em}
+.intro{margin:clamp(20px,3vw,30px) 0 24px;max-width:66ch}
+.hbtns{align-items:flex-start}
+.btn svg{width:18px;height:18px;flex:none}
+.mailx{position:relative}
+.mailx summary{list-style:none;cursor:pointer}
+.mailx summary::-webkit-details-marker{display:none}
+.mailx summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.mailx[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.mailx.y summary{background:var(--y);border-color:#111;color:#111}
+.mailx .menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:270px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.18);display:grid;padding:6px}
+.mailx.up .menu{top:auto;bottom:calc(100% + 6px)}
+.mailx .menu a,.mailx .menu button{display:block;text-align:left;padding:11px 12px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
+.mailx .menu a:hover,.mailx .menu button:hover,.mailx .menu a:focus-visible,.mailx .menu button:focus-visible{background:var(--soft);outline:none}
+.mailx .menu button{border-top:1px solid var(--hair);margin-top:4px;font-weight:500;color:var(--mute);word-break:break-all}
+.qlinks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;max-width:none}
+.qlinks li{margin:0}
+.qlinks a{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.qlinks a:hover{text-decoration:underline}
+.qlinks svg{width:18px;height:18px;color:var(--mute);flex:none}
+.hero .stats{margin-top:clamp(30px,4vw,48px)}
+.xb{margin:0;padding-left:18px;max-width:none;list-style:disc}
+.tl .xb li{margin:0 0 6px;padding:0;border:0;display:list-item}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--bg);padding:18px 20px}
+.stats b{display:block;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em}
+.stats span{font-size:14.5px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{display:grid;grid-template-rows:auto 1fr;text-decoration:none;background:var(--bg);border:1px solid var(--line)}
+.card .pic{background:var(--plane);border-bottom:1px solid var(--line)}
+.card .pic img{width:100%;aspect-ratio:1400/786;object-fit:cover}
+.card .txt{padding:20px 22px 22px;display:grid;gap:12px;align-content:start}
+.card h3{font-size:23px;margin:0}
+.card p{margin:0;font-size:16px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--hair);padding-top:12px}
+.kf span{font-size:13.5px;color:var(--mute)}
+.kf b{display:block;font-size:21px;color:var(--ink);letter-spacing:-.01em}
+.card .go{font-weight:700;font-size:15px}
+.card.feat{grid-column:1/-1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto}
+.card.feat .pic{border-bottom:0;border-right:1px solid var(--line)}
+.card.feat .txt{align-content:center;padding:28px 30px}
+.card.feat h3{font-size:28px}
+.card:hover .go,.card:focus-visible .go{text-decoration:underline}
+.card:hover{border-color:var(--acc);box-shadow:0 10px 28px rgba(0,0,0,.10)}
+.card .pic{border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:14px;font-weight:700;color:light-dark(var(--acc),color-mix(in srgb,var(--acc) 40%,white))}
+.card .tags li{border-color:var(--hair);font-weight:600}
+.acols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+.acols p{color:#dcdcd8;margin:0}
+.how{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#f1f1ef33;max-width:none}
+.how li{margin:0;padding:20px;background:#111}
+.how b{display:block;font-size:19px;margin-bottom:6px;color:#fff}
+.how em{font-style:normal;color:var(--y);font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.how span{color:#cfcfcb;font-size:15px}
+.tl{list-style:none;padding:0;margin:22px 0 0;max-width:none}
+.tl li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--hair);margin:0}
+.tl .when{font-weight:700;font-variant-numeric:tabular-nums}
+.tl h3{font-size:19px;margin-bottom:4px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.edu div{border:1px solid var(--line);padding:20px 22px;background:var(--bg)}
+.edu b{display:block;font-size:19px}
+.sks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.sk{background:var(--bg);padding:20px}
+.sk p{font-size:15px;margin:6px 0 12px}
+.sk a{font-size:14.5px;font-weight:700}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ucard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;text-decoration:none;background:var(--bg);border:1px solid var(--line);padding:12px 18px 12px 12px}
+.ucard img{width:150px;height:112px;object-fit:cover;object-position:0 50%;border:1px solid var(--hair)}
+.ucard div{display:grid;gap:5px}
+.ucard h3{font-size:18.5px;margin:0}
+.ucard p{margin:0;font-size:15px}
+.ucard p.cat{font-size:13px}
+.ucard:hover{border-color:var(--acc)}
+.ucard:hover h3{text-decoration:underline}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:900px){.ugrid,.sks{grid-template-columns:minmax(0,1fr)}.card.feat{grid-template-columns:minmax(0,1fr)}.card.feat .pic{border-right:0;border-bottom:1px solid var(--line)}.grid2,.edu,.contact .grid,.acols{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:561px) and (max-width:900px){.sks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.open{font-size:11.5px;padding:4px 10px}}
+@media(max-width:560px){.idrow{align-items:center}.role{font-size:16px}.hbtns .btn,.hbtns .mailx,.hbtns .mailx summary{width:100%;justify-content:center}.mailx .menu{left:0;right:0;min-width:0}.qlinks{flex-direction:column;gap:12px}.ucard{grid-template-columns:96px minmax(0,1fr);gap:14px}.ucard img{width:96px;height:96px}.how{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<header class="hero"><div class="wrap">
+<span class="open"><i></i>Open to work in the UAE · available immediately</span>
+<div class="idrow"><img class="pimg" src="assets/img/headshot_light.jpg" alt="Mohammad Faiez" width="150" height="200">
+<div class="idtxt">
+<h1>Mohammad Faiez</h1><p class="role">Data &amp; Business Analyst <span class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>Dubai, UAE</span></p></div></div>
+<p class="lead intro">I'm a data and business analyst with an MSc in Business Analytics (Merit) from the University of Birmingham, UK, and 2+ years of reporting, analysis and process work in manufacturing, hospitality and HR services. Below are five case studies and four MSc projects that show how I work, from the business question and the raw data to the analysis and what I'd recommend.</p>
+<div class="row hbtns"><a class="btn y" href="#work">See the case studies</a><a class="btn" href="files/Mohammad_Faiez_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Download CV</a><details class="mailx"><summary class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email me</summary><div class="menu" role="menu">
+<a href="mailto:md_faiez@icloud.com?subject=Opportunity%20for%20Mohammad%20Faiez">Open in your mail app</a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=md_faiez@icloud.com&amp;su=Opportunity%20for%20Mohammad%20Faiez" target="_blank" rel="noopener">Write in Gmail</a>
+<a href="https://outlook.live.com/mail/0/deeplink/compose?to=md_faiez@icloud.com&amp;subject=Opportunity%20for%20Mohammad%20Faiez" target="_blank" rel="noopener">Write in Outlook</a>
+<button type="button" class="copyaddr" data-addr="md_faiez@icloud.com">Copy email address</button></div></details></div>
+<ul class="qlinks"><li><a href="https://www.linkedin.com/in/mdfaiez"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>linkedin.com/in/mdfaiez</a></li><li><a href="certifications.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>15 certifications</a></li><li><a href="mailto:md_faiez@icloud.com?subject=Opportunity%20for%20Mohammad%20Faiez"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>md_faiez@icloud.com</a></li></ul>
+<div class="stats"><div><b>5</b><span>case studies, with code and data</span></div><div><b>6</b><span>tools: SQL, Python, Excel, Power BI, Tableau, R</span></div><div><b>2+ years</b><span>in reporting, operations and analysis</span></div><div><b>MSc, UK</b><span>Business Analytics, University of Birmingham</span></div></div>
+</div></header>
+<section class="band plane" id="work"><div class="wrap"><h2>Case studies</h2><p style="margin-bottom:26px">Each case study starts with a business question and walks through the data, the method, every chart and the recommendations, with the code and files to download.</p>
+<div class="grid2"><a class="card feat" style="--acc:#7a5c2e" href="projects/dubai-property.html"><div class="pic"><img src="assets/img/covers/cover_dubai-property.jpg" alt="Dubai Property Sales 2026 on a laptop" loading="lazy"></div>
+<div class="txt"><p class="cat">Real estate · real Dubai Land Department data</p><h3>Dubai Property Sales 2026</h3><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li></ul><p>Every property sale registered in Dubai in 2026, 149,150 of them: where sales happen, at what prices, and whether the market is slowing.</p>
+<div class="kf"><span><b>149,150</b>property sales, worth AED 455bn</span><span><b>−17%</b>sales per month, Jul-Nov vs Jan-Jun</span></div><span class="go">Read the case study →</span></div></a><a class="card" style="--acc:#2f6f73" href="projects/hotel-cancellations.html"><div class="pic"><img src="assets/img/covers/cover_hotel-cancellations.jpg" alt="Hotel Cancellations Dashboard on a laptop" loading="lazy"></div>
+<div class="txt"><p class="cat">Hospitality · real public data</p><h3>Hotel Cancellations Dashboard</h3><ul class="tags"><li>Advanced Excel</li><li>COUNTIFS / SUMIFS</li><li>XLOOKUP</li></ul><p>An interactive Excel dashboard on 119,000 real hotel bookings: 37% were cancelled, and lead time shows who will cancel.</p>
+<div class="kf"><span><b>37.1%</b>of 119,206 bookings cancelled</span><span><b>€16.7M</b>of room revenue lost to cancellations</span></div><span class="go">Read the case study →</span></div></a><a class="card" style="--acc:#2c4a7a" href="projects/revenue-drop.html"><div class="pic"><img src="assets/img/covers/cover_revenue-drop.jpg" alt="Revenue Drop &amp; Funnel Diagnostics on a laptop" loading="lazy"></div>
+<div class="txt"><p class="cat">E-commerce · synthetic data</p><h3>Revenue Drop &amp; Funnel Diagnostics</h3><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li></ul><p>Net revenue fell 13% in one month. A revenue bridge and a funnel drill-down trace most of the loss to a broken payment step in the mobile app.</p>
+<div class="kf"><span><b>−13.3%</b>net revenue, October vs September</span><span><b>66% to 49%</b>payment success on the Mobile App</span></div><span class="go">Read the case study →</span></div></a><a class="card" style="--acc:#4f6b4a" href="projects/membership-churn.html"><div class="pic"><img src="assets/img/covers/cover_membership-churn.jpg" alt="Membership Churn &amp; Early Warning on a laptop" loading="lazy"></div>
+<div class="txt"><p class="cat">Fitness memberships · synthetic data</p><h3>Membership Churn &amp; Early Warning</h3><ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul><p>Which gym members cancel, when, and how to spot them a month early: retention curves, cohorts and an explainable risk model.</p>
+<div class="kf"><span><b>2.6%</b>of members cancel each month</span><span><b>57% vs 88%</b>12-month retention: Instagram promo vs referral joiners</span></div><span class="go">Read the case study →</span></div></a><a class="card" style="--acc:#8a4b3c" href="projects/retail-margin.html"><div class="pic"><img src="assets/img/covers/cover_retail-margin.jpg" alt="Retail Margin Leak Audit on a laptop" loading="lazy"></div>
+<div class="txt"><p class="cat">Retail · synthetic data</p><h3>Retail Margin Leak Audit</h3><ul class="tags"><li>Python</li><li>pandas</li><li>DAX</li></ul><p>Where a UAE footwear chain loses profit: deep sale discounts, one sandal line returned 1 in 4 times, and stock sitting in the wrong malls.</p>
+<div class="kf"><span><b>AED 31.6M</b>net sales after returns, 23 months</span><span><b>27% vs 56%</b>Formal Shoes gross margin: sale vs normal days</span></div><span class="go">Read the case study →</span></div></a></div></div></section>
+<section class="band" id="uni"><div class="wrap"><h2>MSc projects</h2><p style="margin-bottom:22px">Coursework from my MSc in Business Analytics at the University of Birmingham (2024–2025), each with a summary page and the full report.</p>
+<div class="ugrid"><a class="ucard" style="--acc:#6a4c6b" href="projects/uni-segmentation.html"><img src="assets/img/covers/cover_uni-segmentation.jpg" alt="" loading="lazy">
+<div><p class="cat">Marketing analytics</p><h3>Retail Customer Segmentation</h3><p>Segmenting 2,240 grocery customers with a t-test, factor analysis and k-means.</p><span class="mute small">R · k-means · Factor analysis</span></div></a><a class="ucard" style="--acc:#4a5d70" href="projects/uni-job-change.html"><img src="assets/img/covers/cover_uni-job-change.jpg" alt="" loading="lazy">
+<div><p class="cat">HR analytics</p><h3>Job-Change Prediction</h3><p>Predicting which of 19,158 data professionals will look for a new job.</p><span class="mute small">R · Logistic regression · Random Forest</span></div></a><a class="ucard" style="--acc:#4b4f86" href="projects/uni-operations.html"><img src="assets/img/covers/cover_uni-operations.jpg" alt="" loading="lazy">
+<div><p class="cat">Operations &amp; supply chain</p><h3>Operations Analytics in Excel</h3><p>Demand forecasting, stock simulation and engineer routing with Solver.</p><span class="mute small">Excel · Solver · VBA</span></div></a><a class="ucard" style="--acc:#2f5d45" href="projects/uni-stadium.html"><img src="assets/img/covers/cover_uni-stadium.jpg" alt="" loading="lazy">
+<div><p class="cat">Project management</p><h3>Stadium Build Project Review</h3><p>Why a £47m stadium build ran two months late and about 15% over target.</p><span class="mute small">Project management · Earned value · Risk log</span></div></a></div></div></section>
+<section class="band ink" id="about"><div class="wrap about"><h2>About me</h2>
+<div class="acols"><p>I finished my MSc in Business Analytics (Merit) at the University of Birmingham in 2025. My client project for the university's Sport &amp; Fitness Centre, in a team of five, modelled how each membership group responds to price changes and why members leave, using 800,000+ attendance and payment records and 5,000 feedback responses. It ended with a Streamlit pricing dashboard and a strategy projected to add £67k a year.</p>
+<p>Most recently I was a business analyst for a shoe and sole manufacturer in Delhi, building Power BI reporting on sales, stock and production and improving the order-to-dispatch process. Before the MSc I worked in reporting and operations for an HR consultancy and a hotel and restaurant in New Delhi. I'm now in Dubai, looking for a data, business, MIS or operations analyst role, and can start immediately.</p></div></div></section>
+<section class="band" id="experience"><div class="wrap"><h2>Experience</h2><ol class="tl"><li><span class="when">Nov 2025 – Oct 2026</span><div><h3>Business Analyst</h3><p class="mute small" style="margin:0 0 8px">Global Shoes &amp; Accessories · Delhi, India (remote)</p><ul class="xb"><li>Cut weekly sales and stock reporting from 6 hours to under 2 (<b>70% faster</b>) by using ChatGPT to write and debug the SQL and Power Query steps that combine Tally, production and dispatch data in Power BI.</li><li>Built Power BI dashboards on sales trends, stock cover and order fill rate for 40+ product lines, helping <b>cut slow stock by 18%</b> in two quarters.</li><li>Mapped the order-to-dispatch process with the sales and production teams, removed 3 manual hand-offs and <b>cut order lead time by 12%</b>.</li></ul></div></li><li><span class="when">May 2025 – Sep 2025</span><div><h3>Data Analyst, MSc client consulting project</h3><p class="mute small" style="margin:0 0 8px">University of Birmingham Sport &amp; Fitness Centre · Birmingham, UK</p><ul class="xb"><li>Recommended a pricing strategy projected to <b>add £67k a year (+7.6% revenue)</b> with churn held to about +2%, using price elasticity models for 7 membership segments in Python.</li><li>Worked in a team of 5 on 800,000+ attendance and payment records, 5,000 feedback responses and 2,000 cancellations; found that <b>78% of members who cancelled</b> had cut their visits in the 90 days before.</li><li>Built a Streamlit dashboard showing the revenue and churn impact of any price change, presented with a pilot plan to the centre's management.</li></ul></div></li><li><span class="when">Jul 2025 – Aug 2025</span><div><h3>Business Analyst Intern</h3><p class="mute small" style="margin:0 0 8px">ArbaLabs · Birmingham, UK</p><ul class="xb"><li>Cut partner and funding research time by <b>40%</b> by using ChatGPT and Perplexity to screen 60+ UK and EU space organisations and grant calls; the shortlist fed <b>3 proposals</b>.</li><li>Wrote the concept use case for ArbaEdge, the company's onboard AI trust layer for satellites, and documented its technical stack in plain English for partners.</li></ul></div></li><li><span class="when">Jul 2023 – Sep 2023</span><div><h3>Operations Analyst Intern</h3><p class="mute small" style="margin:0 0 8px">Watermelon Management Services · New Delhi, India</p><ul class="xb"><li>Cut client onboarding and compliance processing time by <b>18%</b> with an Excel tracker for documents, timesheets and deadlines across 3 client accounts.</li><li>Analysed 1,500+ candidate records by hiring source, helping recruiters <b>shorten time-to-fill by 10%</b>.</li></ul></div></li><li><span class="when">Jun 2022 – May 2023</span><div><h3>Operations &amp; Reporting Analyst</h3><p class="mute small" style="margin:0 0 8px">Al Gulzar Restaurant &amp; Hotel · New Delhi, India</p><ul class="xb"><li>Cut manual reporting work by <b>25%</b> by automating daily sales, payroll and stock reports in Excel.</li><li>Rebuilt staff rosters around hourly sales peaks, <b>improving staff allocation by 15%</b>, and <b>reduced stock waste by 10–15%</b> by resetting par levels.</li></ul></div></li></ol>
+<div class="edu"><div><b>MSc Business Analytics (Merit)</b><span class="mute">University of Birmingham, UK · 2024–2025 · Russell Group · QS World University Rankings 2027: 68th</span><p style="margin:8px 0 0" class="small">Data analytics and predictive modelling, data management, applied analytics for operations and supply chain.</p></div>
+<div><b>BBA Business Administration</b><span class="mute">JIMS Vasant Kunj, Delhi · 2021–2024 · CGPA 8.46/10</span><p style="margin:8px 0 0" class="small">Modules included Business Economics, Financial &amp; Cost Accounting, Decision Techniques and Operations Management. <a href="certifications.html">See my certifications</a>.</p></div></div></div></section>
+<section class="band soft" id="skills"><div class="wrap"><h2>Skills, and where to see them</h2><div class="sks"><div class="sk"><h3>SQL</h3><p>Joins, CTEs, window functions, cohort and funnel queries on 149,000 real Dubai sales</p><a href="projects/dubai-property.html">See it in Dubai Property Sales →</a></div><div class="sk"><h3>Python</h3><p>pandas, matplotlib, scikit-learn, retention curves, predictive models</p><a href="projects/membership-churn.html">See it in Membership Churn →</a></div><div class="sk"><h3>Advanced Excel</h3><p>COUNTIFS/SUMIFS, XLOOKUP, INDEX/MATCH, dropdown-driven dashboards</p><a href="projects/hotel-cancellations.html">See it in Hotel Cancellations →</a></div><div class="sk"><h3>Power BI</h3><p>Weekly sales and stock dashboards at Global Shoes; star-schema model and DAX for the retail audit</p><a href="projects/retail-margin.html">See it in Retail Margin Leak →</a></div><div class="sk"><h3>R</h3><p>Regression, factor analysis, k-means and Random Forest in my MSc coursework</p><a href="projects/uni-segmentation.html">See it in Customer Segmentation →</a></div><div class="sk"><h3>Business analysis</h3><p>Requirements, BRDs, process mapping and KPI definition at Global Shoes; a critical review of a £47m project</p><a href="projects/uni-stadium.html">See it in Stadium Build Project Review →</a></div></div></div></section>
+<section class="band contact" id="contact"><div class="wrap grid"><div><h2>Let's talk</h2><p class="lead" style="margin:0">I'm looking for data analyst, MIS, reporting or business analyst roles in the UAE and can start immediately.</p></div>
+<div class="row"><details class="mailx y up"><summary class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email me</summary><div class="menu" role="menu">
+<a href="mailto:md_faiez@icloud.com?subject=Opportunity%20for%20Mohammad%20Faiez">Open in your mail app</a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=md_faiez@icloud.com&amp;su=Opportunity%20for%20Mohammad%20Faiez" target="_blank" rel="noopener">Write in Gmail</a>
+<a href="https://outlook.live.com/mail/0/deeplink/compose?to=md_faiez@icloud.com&amp;subject=Opportunity%20for%20Mohammad%20Faiez" target="_blank" rel="noopener">Write in Outlook</a>
+<button type="button" class="copyaddr" data-addr="md_faiez@icloud.com">Copy email address</button></div></details><a class="btn" href="https://www.linkedin.com/in/mdfaiez">LinkedIn</a><a class="btn" href="files/Mohammad_Faiez_CV.pdf">CV (PDF)</a></div></div></section>
+<footer id="contact-foot"><div class="wrap"><b>Mohammad Faiez</b><span>Data &amp; Business Analyst · Dubai, UAE</span><a href="mailto:md_faiez@icloud.com">md_faiez@icloud.com</a><a href="https://www.linkedin.com/in/mdfaiez">linkedin.com/in/mdfaiez</a><span class="ai">Last updated December 2026.</span></div></footer><script>{const b=document.getElementById('theme'),r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const lab=()=>{b.textContent=cur()==='dark'?'Light mode':'Dark mode'};lab();b.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}lab()})}</script><script>
+document.querySelectorAll('.copyaddr').forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-addr');var done=function(){b.textContent='Copied to clipboard';};try{navigator.clipboard.writeText(a).then(done,function(){window.prompt('Copy this address:',a);});}catch(e){window.prompt('Copy this address:',a);}});});
+document.addEventListener('click',function(e){document.querySelectorAll('details.mailx[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+</script></body></html>
