@@ -34,4 +34,3 @@ Each project folder in `files/` has the full report as a PDF. Certifications are
 - `files/` – SQL, DAX, notebooks, scripts, the Excel workbook and datasets
 
 
-Contact: md_faiez@icloud.com · linkedin.com/in/mdfaiez
