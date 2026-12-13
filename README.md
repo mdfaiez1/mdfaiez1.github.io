@@ -1,6 +1,6 @@
 # Mohammad Faiez – Data Analyst Portfolio
 
-Live site: https://USERNAME.github.io
+Live site: https://mdfaiez1.github.io
 
 Five case studies. Each page covers the business question, the data, the method, the analysis step by step, findings and recommendations, with the code and data to download.
 
